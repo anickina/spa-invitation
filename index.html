@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Private SPA Invitation</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;min-height:100vh;padding:22px;
+display:flex;align-items:center;justify-content:center;
+background:linear-gradient(145deg,#100309,#51101f,#090407);
+color:#f8e8e8;font-family:Georgia,serif
+}
+.card{
+width:100%;max-width:440px;padding:12px;
+border:1px solid #a34c60;
+background:#19080e;
+box-shadow:0 15px 55px #000;
+}
+.inner{
+border:1px solid #66303c;
+padding:30px 22px;text-align:center;
+}
+.top{
+letter-spacing:5px;font:11px Arial;
+color:#d99aa7
+}
+h1{
+font-size:39px;font-weight:normal;
+color:#f0b8c2;margin:20px 0 8px
+}
+h2{
+font-size:23px;font-style:italic;
+font-weight:normal;color:#d98b9b
+}
+p{
+font:15px/1.7 Arial;
+color:#ead8dc
+}
+.line{
+height:1px;background:#884252;margin:25px 0
+}
+label{
+display:block;text-align:left;
+font:11px Arial;letter-spacing:2px;
+color:#e6aeb8;margin:15px 0 8px
+}
+input,select{
+width:100%;padding:14px;
+background:#250d16;color:white;
+border:1px solid #a34c60;
+font-size:16px
+}
+button{
+width:100%;padding:17px;margin-top:22px;
+border:1px solid #e58a9c;
+background:linear-gradient(90deg,#76132e,#bd3453);
+color:white;font-size:15px;cursor:pointer
+}
+#answer{color:#f0b8c2;margin-top:18px}
+</style>
+</head>
+<body>
+<div class="card">
+<div class="inner">
+<div class="top">PRIVATE INVITATION</div>
+<h1>SPA-свидание</h1>
+<h2>Есть идея для одного вечера…</h2>
+
+<div class="line"></div>
+
+<p>
+Приглашаю тебя выбраться в SPA.
+Бассейн, сауна, массаж и приятная атмосфера.
+Немного отдохнуть и сменить обстановку.
+</p>
+
+<h2>Как тебе такая идея?</h2>
+
+<div class="line"></div>
+
+<p>Выбирай удобную дату:</p>
+
+<form id="form">
+<label>ДАТА</label>
+<input type="date" id="date" required>
+
+<label>ВРЕМЯ</label>
+<select id="time">
+<option>17:00</option>
+<option selected>19:00</option>
+<option>21:00</option>
+</select>
+
+<button type="submit">
+Принимаю приглашение ♥
+</button>
+</form>
+
+<div id="answer"></div>
+</div>
+</div>
+
+<script>
+const d=document.getElementById('date');
+const today=new Date();
+d.min=new Date(today-today.getTimezoneOffset()*60000)
+.toISOString().slice(0,10);
+
+document.getElementById('form').onsubmit=function(e){
+e.preventDefault();
+document.getElementById('answer').innerText=
+'Дата выбрана: '+d.value+
+' в '+document.getElementById('time').value+
+' ❤️';
+};
+</script>
+</body>
+</html>
