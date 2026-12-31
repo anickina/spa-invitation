@@ -5,57 +5,75 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Одно нескромное предложение</title>
+
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+}
 
 body {
   margin: 0;
   min-height: 100vh;
-  background: #16070b url("background.png") center center / cover fixed;
-  color: #fff3ed;
-  font-family: Georgia, serif;
+  padding: 25px 16px;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px;
-}
+  font-family: Georgia, serif;
+  color: #fff3ed;
 
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  background: linear-gradient(
-    rgba(15,0,5,.35),
-    rgba(15,0,5,.78)
-  );
+  /* ФОТОГРАФИЧЕСКИЙ ФОН */
+  background-color: #18050c;
+  background-image:
+    linear-gradient(
+      rgba(15, 0, 7, .48),
+      rgba(15, 0, 7, .76)
+    ),
+    url("https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=1400&q=85");
+
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
 }
 
 .card {
-  position: relative;
   width: 100%;
   max-width: 460px;
-  padding: 30px 23px;
+  padding: 32px 24px;
   text-align: center;
-  background: rgba(20,5,10,.78);
-  border: 1px solid #a94d5d;
-  box-shadow: 0 15px 50px #0009;
+  background: rgba(22, 4, 12, .84);
+  border: 1px solid #bd6578;
   border-radius: 5px;
+  box-shadow: 0 15px 55px rgba(0,0,0,.65);
 }
 
 h1 {
   color: #ffd4d5;
-  font-size: 32px;
+  font-size: 31px;
   font-weight: normal;
-  line-height: 1.2;
+  line-height: 1.25;
+  margin-top: 0;
 }
 
 p {
   font-size: 17px;
-  line-height: 1.6;
+  line-height: 1.65;
 }
 
 .accent {
   color: #ffabb7;
+}
+
+h2 {
+  color: #ffabb7;
+  font-size: 23px;
+  font-weight: normal;
+  line-height: 1.4;
+  margin: 25px 0;
 }
 
 label {
@@ -96,11 +114,13 @@ button {
   padding: 15px;
   border: 1px solid #b85b6b;
   line-height: 1.6;
+  color: #ffd4d5;
 }
 </style>
 </head>
 
 <body>
+
 <div class="card">
 
 <h1>
@@ -120,7 +140,7 @@ button {
 Когда мужчина сам умеет красиво организовать встречу.
 </p>
 
-<h2 class="accent">
+<h2>
 Так что теперь твой ход. Удиви меня. 😈
 </h2>
 
@@ -150,9 +170,26 @@ button {
 </div>
 
 <script>
-const date = document.getElementById("date");
+const dateInput = document.getElementById("date");
 const now = new Date();
 
-date.min = new Date(
+dateInput.min = new Date(
   now.getTime() - now.getTimezoneOffset() * 60000
 ).toISOString().slice(0,10);
+
+document.getElementById("invite")
+.addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const [y,m,d] = dateInput.value.split("-");
+  const time = document.getElementById("time").value;
+
+  const answer = document.getElementById("answer");
+  answer.style.display = "block";
+  answer.textContent =
+    `Мой вариант: ${d}.${m}.${y} в ${time}. Сделай скриншот и отправь мне.`;
+});
+</script>
+
+</body>
+</html>
