@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Одно нескромное предложение</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #16070b url("background.png") center center / cover fixed;
+  color: #fff3ed;
+  font-family: Georgia, serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(
+    rgba(15,0,5,.35),
+    rgba(15,0,5,.78)
+  );
+}
+
+.card {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  padding: 30px 23px;
+  text-align: center;
+  background: rgba(20,5,10,.78);
+  border: 1px solid #a94d5d;
+  box-shadow: 0 15px 50px #0009;
+  border-radius: 5px;
+}
+
+h1 {
+  color: #ffd4d5;
+  font-size: 32px;
+  font-weight: normal;
+  line-height: 1.2;
+}
+
+p {
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.accent {
+  color: #ffabb7;
+}
+
+label {
+  display: block;
+  text-align: left;
+  margin: 18px 0 8px;
+  color: #ffc2ca;
+  font: 12px Arial, sans-serif;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+input, select {
+  width: 100%;
+  padding: 14px;
+  background: #210b12;
+  color: white;
+  border: 1px solid #b85b6b;
+  border-radius: 4px;
+  font-size: 16px;
+}
+
+button {
+  width: 100%;
+  margin-top: 25px;
+  padding: 16px;
+  border: 1px solid #ffabb7;
+  border-radius: 30px;
+  background: linear-gradient(100deg,#80152d,#c52b49);
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+#answer {
+  display: none;
+  margin-top: 20px;
+  padding: 15px;
+  border: 1px solid #b85b6b;
+  line-height: 1.6;
+}
+</style>
+</head>
+
+<body>
+<div class="card">
+
+<h1>
+У меня есть для тебя одно
+<span class="accent">нескромное предложение…</span>
+</h1>
+
+<p>
+Я не против интересного вечера в SPA,
+тёплой воды и атмосферы,
+в которой можно забыть о времени.
+</p>
+
+<p>Но знаешь, что мне нравится ещё больше?</p>
+
+<p class="accent">
+Когда мужчина сам умеет красиво организовать встречу.
+</p>
+
+<h2 class="accent">
+Так что теперь твой ход. Удиви меня. 😈
+</h2>
+
+<form id="invite">
+
+<label for="date">Выбери дату</label>
+<input type="date" id="date" required>
+
+<label for="time">И время</label>
+<select id="time" required>
+<option value="">Выбрать время</option>
+<option>17:00</option>
+<option>18:00</option>
+<option>19:00</option>
+<option>20:00</option>
+<option>21:00</option>
+</select>
+
+<button type="submit">
+Предложить встречу ♥
+</button>
+
+</form>
+
+<div id="answer"></div>
+
+</div>
+
+<script>
+const date = document.getElementById("date");
+const now = new Date();
+
+date.min = new Date(
+  now.getTime() - now.getTimezoneOffset() * 60000
+).toISOString().slice(0,10);
+
+document.getElementById("invite")
+.addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const [y,m,d] = date.value.split("-");
+  const time = document.getElementById("time").value;
+
+  const answer = document.getElementById("answer");
+
+  answer.style.display = "block";
+  answer.textContent =
+    `Мой вариант: ${d}.${m}.${y} в ${time}. Сделай скриншот и отправь мне.`;
+});
+</script>
+
+</body>
+</html>
