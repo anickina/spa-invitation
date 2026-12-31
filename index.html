@@ -4,118 +4,173 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Private SPA Invitation</title>
+<title>Одно нескромное предложение</title>
 <style>
-*{box-sizing:border-box}
-body{
-margin:0;min-height:100vh;padding:22px;
-display:flex;align-items:center;justify-content:center;
-background:linear-gradient(145deg,#100309,#51101f,#090407);
-color:#f8e8e8;font-family:Georgia,serif
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #16070b url("background.png") center center / cover fixed;
+  color: #fff3ed;
+  font-family: Georgia, serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
 }
-.card{
-width:100%;max-width:440px;padding:12px;
-border:1px solid #a34c60;
-background:#19080e;
-box-shadow:0 15px 55px #000;
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(
+    rgba(15,0,5,.35),
+    rgba(15,0,5,.78)
+  );
 }
-.inner{
-border:1px solid #66303c;
-padding:30px 22px;text-align:center;
+
+.card {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  padding: 30px 23px;
+  text-align: center;
+  background: rgba(20,5,10,.78);
+  border: 1px solid #a94d5d;
+  box-shadow: 0 15px 50px #0009;
+  border-radius: 5px;
 }
-.top{
-letter-spacing:5px;font:11px Arial;
-color:#d99aa7
+
+h1 {
+  color: #ffd4d5;
+  font-size: 32px;
+  font-weight: normal;
+  line-height: 1.2;
 }
-h1{
-font-size:39px;font-weight:normal;
-color:#f0b8c2;margin:20px 0 8px
+
+p {
+  font-size: 17px;
+  line-height: 1.6;
 }
-h2{
-font-size:23px;font-style:italic;
-font-weight:normal;color:#d98b9b
+
+.accent {
+  color: #ffabb7;
 }
-p{
-font:15px/1.7 Arial;
-color:#ead8dc
+
+label {
+  display: block;
+  text-align: left;
+  margin: 18px 0 8px;
+  color: #ffc2ca;
+  font: 12px Arial, sans-serif;
+  letter-spacing: 2px;
+  text-transform: uppercase;
 }
-.line{
-height:1px;background:#884252;margin:25px 0
+
+input, select {
+  width: 100%;
+  padding: 14px;
+  background: #210b12;
+  color: white;
+  border: 1px solid #b85b6b;
+  border-radius: 4px;
+  font-size: 16px;
 }
-label{
-display:block;text-align:left;
-font:11px Arial;letter-spacing:2px;
-color:#e6aeb8;margin:15px 0 8px
+
+button {
+  width: 100%;
+  margin-top: 25px;
+  padding: 16px;
+  border: 1px solid #ffabb7;
+  border-radius: 30px;
+  background: linear-gradient(100deg,#80152d,#c52b49);
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
 }
-input,select{
-width:100%;padding:14px;
-background:#250d16;color:white;
-border:1px solid #a34c60;
-font-size:16px
+
+#answer {
+  display: none;
+  margin-top: 20px;
+  padding: 15px;
+  border: 1px solid #b85b6b;
+  line-height: 1.6;
 }
-button{
-width:100%;padding:17px;margin-top:22px;
-border:1px solid #e58a9c;
-background:linear-gradient(90deg,#76132e,#bd3453);
-color:white;font-size:15px;cursor:pointer
-}
-#answer{color:#f0b8c2;margin-top:18px}
 </style>
 </head>
+
 <body>
 <div class="card">
-<div class="inner">
-<div class="top">PRIVATE INVITATION</div>
-<h1>SPA-свидание</h1>
-<h2>Есть идея для одного вечера…</h2>
 
-<div class="line"></div>
+<h1>
+У меня есть для тебя одно
+<span class="accent">нескромное предложение…</span>
+</h1>
 
 <p>
-Приглашаю тебя выбраться в SPA.
-Бассейн, сауна, массаж и приятная атмосфера.
-Немного отдохнуть и сменить обстановку.
+Я не против интересного вечера в SPA,
+тёплой воды и атмосферы,
+в которой можно забыть о времени.
 </p>
 
-<h2>Как тебе такая идея?</h2>
+<p>Но знаешь, что мне нравится ещё больше?</p>
 
-<div class="line"></div>
+<p class="accent">
+Когда мужчина сам умеет красиво организовать встречу.
+</p>
 
-<p>Выбирай удобную дату:</p>
+<h2 class="accent">
+Так что теперь твой ход. Удиви меня. 😈
+</h2>
 
-<form id="form">
-<label>ДАТА</label>
+<form id="invite">
+
+<label for="date">Выбери дату</label>
 <input type="date" id="date" required>
 
-<label>ВРЕМЯ</label>
-<select id="time">
+<label for="time">И время</label>
+<select id="time" required>
+<option value="">Выбрать время</option>
 <option>17:00</option>
-<option selected>19:00</option>
+<option>18:00</option>
+<option>19:00</option>
+<option>20:00</option>
 <option>21:00</option>
 </select>
 
 <button type="submit">
-Принимаю приглашение ♥
+Предложить встречу ♥
 </button>
+
 </form>
 
 <div id="answer"></div>
-</div>
+
 </div>
 
 <script>
-const d=document.getElementById('date');
-const today=new Date();
-d.min=new Date(today-today.getTimezoneOffset()*60000)
-.toISOString().slice(0,10);
+const date = document.getElementById("date");
+const now = new Date();
 
-document.getElementById('form').onsubmit=function(e){
-e.preventDefault();
-document.getElementById('answer').innerText=
-'Дата выбрана: '+d.value+
-' в '+document.getElementById('time').value+
-' ❤️';
-};
+date.min = new Date(
+  now.getTime() - now.getTimezoneOffset() * 60000
+).toISOString().slice(0,10);
+
+document.getElementById("invite")
+.addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const [y,m,d] = date.value.split("-");
+  const time = document.getElementById("time").value;
+
+  const answer = document.getElementById("answer");
+
+  answer.style.display = "block";
+  answer.textContent =
+    `Мой вариант: ${d}.${m}.${y} в ${time}. Сделай скриншот и отправь мне.`;
+});
 </script>
+
 </body>
 </html>
