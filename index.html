@@ -156,21 +156,3 @@ const now = new Date();
 date.min = new Date(
   now.getTime() - now.getTimezoneOffset() * 60000
 ).toISOString().slice(0,10);
-
-document.getElementById("invite")
-.addEventListener("submit", function(e) {
-  e.preventDefault();
-
-  const [y,m,d] = date.value.split("-");
-  const time = document.getElementById("time").value;
-
-  const answer = document.getElementById("answer");
-
-  answer.style.display = "block";
-  answer.textContent =
-    `Мой вариант: ${d}.${m}.${y} в ${time}. Сделай скриншот и отправь мне.`;
-});
-</script>
-
-</body>
-</html>
